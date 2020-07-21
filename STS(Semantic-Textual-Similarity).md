@@ -9,7 +9,7 @@
 
 
 ### 히스토리
-- [CNN Classification](https://github.com/Shawn1993/cnn-text-classification-pytorch)을 base 코드로 개발했고
+- [CNN Classification](https://github.com/Shawn1993/cnn-text-classification-pytorch)을 base 코드로 개발했고    
   이걸 이용해서 Manhattan distance를 계산하는 부분을 개발했는데, distance가 0만 나오고 계산이 안됨
   - 대략 이런 모델임
     ```
@@ -19,7 +19,7 @@
     ```
   - 이게 잘 안되니, mahattan lstm으로 문제를 해결해보려고 함, 이게 잘되면 다시 cnn으로 해봐야지
 
-- Manhattan-LSTM의 base code는 [fionn-mac/Manhattan-LSTM](https://github.com/fionn-mac/Manhattan-LSTM) 이것.
+- Manhattan-LSTM의 base code는 [fionn-mac/Manhattan-LSTM](https://github.com/fionn-mac/Manhattan-LSTM)
   - 여기 있는 코드를 실행해보는 것부터 시작
 
 ### 참조
