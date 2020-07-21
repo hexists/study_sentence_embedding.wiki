@@ -21,7 +21,12 @@
 
 - Manhattan-LSTM의 base code는 [fionn-mac/Manhattan-LSTM](https://github.com/fionn-mac/Manhattan-LSTM)
   - 여기 있는 코드를 실행해보는 것부터 시작
-
+  - 일단, 여기에 있는 코드를 실행하면 오류가 남  
+    hidden의 shape이 맞지 않아 오류가 나는 것인데, 이 부분을 문서 보고 수정했음, [link](https://pytorch.org/docs/master/generated/torch.nn.LSTM.html)
+    ```
+    -        result = torch.zeros(2, 1, batch_size, self.hidden_size)
+    +        result = torch.zeros(1, batch_size, self.hidden_size), torch.zeros(1, batch_size, self.hidden_size)
+    ```
 ### 참조
 
 - [CNN Classification](https://github.com/Shawn1993/cnn-text-classification-pytorch)
