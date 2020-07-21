@@ -27,6 +27,15 @@
     -        result = torch.zeros(2, 1, batch_size, self.hidden_size)
     +        result = torch.zeros(1, batch_size, self.hidden_size), torch.zeros(1, batch_size, self.hidden_size)
     ```
+  - pytorch lstm input shape(1.15.x)
+    ```
+    Inputs: input, (h_0, c_0)
+
+    input of shape (seq_len, batch, input_size)
+    h_0 of shape (num_layers * num_directions, batch, hidden_size)
+    c_0 of shape (num_layers * num_directions, batch, hidden_size)
+    ```
+
 ### 참조
 
 - [CNN Classification](https://github.com/Shawn1993/cnn-text-classification-pytorch)
