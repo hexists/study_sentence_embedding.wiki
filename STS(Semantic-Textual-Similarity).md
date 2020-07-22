@@ -65,6 +65,13 @@
 
     similarity_score = 0.5 * self.exponent_neg_manhattan_distance(encoded_a, encoded_b)
     ```
+  - 잘 실행되는데, loss가 안 떨어짐
+    - 원인이 뭘까? 여러 방면으로 의심해보는 중
+    - 일단, embedding이 별로라 그런가 싶어서 google word2vec을 적용해봤음 => 잘 안됨
+    - 고수의 도움을 받아, 몇가지 점검중
+      - transpose 변경
+      - no_grad() 위치 수정
+      - lr 조정
 
 ### 참조
 
