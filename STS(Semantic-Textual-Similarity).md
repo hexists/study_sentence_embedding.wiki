@@ -69,9 +69,8 @@
     - 원인이 뭘까? 여러 방면으로 의심해보는 중
     - 일단, embedding이 별로라 그런가 싶어서 google word2vec을 적용해봤음 => 잘 안됨
     - 고수의 도움을 받아, 몇가지 점검중
-      - transpose 변경
-      - no_grad() 위치 수정
-      - lr 조정
+      - transpose inplace, zero_grad() 위치: 문제가 없음
+      - lr 조정: 0.001 => 0.0001
 
 ### 참조
 
