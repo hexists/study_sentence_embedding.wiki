@@ -55,6 +55,17 @@
   - 열심히 구글링하는 중, 모델의 어떤 부분에서 inplace operation이 잘못되어 있는 것 같은데 말이지...
     - https://www.facebook.com/groups/PyTorchKR/permalink/1355514131254931/
 
+  - forword에 있는 score에 0.5를 곱하는 부분이 따로 있었는데, 이걸 하나로 바꾸니 위 오류가 사라짐
+    ```
+    ...
+    similarity_score = self.exponent_neg_manhattan_distance(encoded_a, encoded_b)
+    similarity_score *= 0.5
+
+    =>
+
+    similarity_score = 0.5 * self.exponent_neg_manhattan_distance(encoded_a, encoded_b)
+    ```
+
 ### 참조
 
 - [CNN Classification](https://github.com/Shawn1993/cnn-text-classification-pytorch)
