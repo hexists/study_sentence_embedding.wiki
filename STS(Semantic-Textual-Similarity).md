@@ -35,6 +35,25 @@
     h_0 of shape (num_layers * num_directions, batch, hidden_size)
     c_0 of shape (num_layers * num_directions, batch, hidden_size)
     ```
+  - 이렇게 바꿔주고 실행하면 quora.tsv, SICK.tsv에 대해 잘 동작함
+  - 실행하면서 확인한 것은 score를 계산하기 위한 입력이 (batch, hidden)이라는 것(알고 있었지만, 확인했음)
+
+- 다시, Manhattan CNN으로
+  - 현재 상황은 아래와 같은 오류가 발생하는 상황
+    ```
+    Traceback (most recent call last):
+      File "main.py", line 143, in <module>
+        train.train(train_iter, dev_iter, siamese, args)
+      File "/data1/users/daniellee/pytorch/cnn-text-classification-pytorch-sts/train.py", line 48, in train
+        loss.backward()
+      File "/data1/users/daniellee/pytorch/.venv/lib/python3.6/site-packages/torch/tensor.py", line 195, in backward
+        torch.autograd.backward(self, gradient, retain_graph, create_graph)
+      File "/data1/users/daniellee/pytorch/.venv/lib/python3.6/site-packages/torch/autograd/__init__.py", line 99, in backward
+        allow_unreachable=True)  # allow_unreachable flag
+    RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [torch.cuda.FloatTensor [64]], which is output 0 of ExpBackward, is at version 1; expected version 0 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True).
+    ```
+  - 열심히 구글링하는 중, 모델의 어떤 부분에서 inplace operation이 잘못되어 있는 것 같은데 말이지...
+    - https://www.facebook.com/groups/PyTorchKR/permalink/1355514131254931/
 
 ### 참조
 
