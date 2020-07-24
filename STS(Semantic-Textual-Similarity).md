@@ -72,6 +72,14 @@
       - transpose inplace, zero_grad() 위치: 문제가 없음
       - lr 조정: 0.001 => 0.0001
 
+  - backward 부터 확인
+    - plot code, model.named_parameters()를 통해 weights에 변화가 있는지 확인: 변화하고 있음
+    - 추가로 gradient clipping을 적용해봤으나 변화 없음
+
+- MaLSTM 코드에 MaCNN 코드를 더해서 실행
+  - (지금보니) loss가 매우 매우 높음, MaLSTM도 그런지 다시 확인 필요
+  - loss는 높지만, accuracy는 높게 나옴 ???
+  - 이 코드가 어느정도 잘된다면, 기존에 MaCNN(실패했던 코드)에 데이터 처리 부분의 문제가 있을 것으로 의심중
 ### 참조
 
 - [CNN Classification](https://github.com/Shawn1993/cnn-text-classification-pytorch)
