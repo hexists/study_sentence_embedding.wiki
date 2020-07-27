@@ -78,9 +78,14 @@
 
 - MaLSTM 코드에 MaCNN 코드를 더해서 실행
   - (지금보니) loss가 매우 매우 높음, MaLSTM도 그런지 다시 확인 필요
-    - MaLSTM을 다시 돌려보니, loss가 높긴 하지만 떨어짐, MaCNN은 안 떨어지던데... ???
-  - loss는 높지만, accuracy는 높게 나옴 ???
-  - 이 코드가 어느정도 잘된다면, 기존에 MaCNN(실패했던 코드)에 데이터 처리 부분의 문제가 있을 것으로 의심중
+    - MaLSTM을 다시 돌려보니, loss가 높긴 하지만 떨어짐, MaCNN은 ~안 떨어지던데... ???~ 떨어짐
+  - loss는 높지만, accuracy는 높게 나옴 ??? 기본 acc가 높은 편
+  - 이 코드가 어느정도 잘된다면, 기존에 MaCNN(실패했던 코드)에 데이터 처리 부분의 문제가 있을 것으로 의심중, 의심이 맞는 것 같음
+  - 일단, 실험을 더 해 본 결과, LSTM을 사용했을 때보다야 loss가 안 떨어지지만, CNN을 사용했을 때도 loss가 떨어짐  
+    즉, loss는 떨어짐
+  - 그리고, 이걸 실험하기 전에 fc 50으로 ref code의 dim과 동일한 사이즈를 맞춰서 실행했음, 안할때보다 잘 됨
+  - 여기까지의 결과를 정리하고, next를 잡아볼 필요가 있음
+
 ### 참조
 
 - [CNN Classification](https://github.com/Shawn1993/cnn-text-classification-pytorch)
