@@ -2,6 +2,11 @@
 가감없이 진행된 내용을 정리해보고자 함
 ```
 
+### code
+
+- https://github.com/hexists/study_sentence_embedding/tree/master/manhattan_model
+
+
 ### 목표
 
 - CNN으로 STS 학습하기
